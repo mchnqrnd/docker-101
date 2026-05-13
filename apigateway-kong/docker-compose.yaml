@@ -10,7 +10,8 @@ services:
     image: "kong:2.3.2-alpine"
     command: kong migrations bootstrap
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     environment:
       KONG_DATABASE: postgres
       KONG_PG_DATABASE: kong
@@ -28,7 +29,8 @@ services:
     image: "kong:2.3.2-alpine"
     command: kong migrations up && kong migrations finish
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     environment:
       KONG_DATABASE: postgres
       KONG_PG_DATABASE: kong
@@ -109,7 +111,8 @@ services:
       - kong-net
     restart: on-failure
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
   konga:
     container_name: konga
@@ -126,6 +129,7 @@ services:
       DB_DATABASE: konga_db
       NODE_ENV: production
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     ports:
       - "1337:1337"
